@@ -3,7 +3,7 @@ plugins {
     id("com.gradleup.shadow") version "9.0.0-beta4"
 }
 
-group = "com.github.sysnote8main"
+group = "com.sysnote8"
 version = "0.1.0-SNAPSHOT"
 
 java {
@@ -94,15 +94,15 @@ tasks {
         archiveBaseName.set("SimpleAuction")
 
         // Relocate Guice to avoid conflicts with other plugins
-        relocate("com.google.inject", "com.github.sysnote8main.simpleauction.libs.guice")
-        relocate("com.google.common", "com.github.sysnote8main.simpleauction.libs.guava")
-        relocate("org.aopalliance", "com.github.sysnote8main.simpleauction.libs.aopalliance")
-        relocate("jakarta.inject", "com.github.sysnote8main.simpleauction.libs.jakarta.inject")
+        relocate("com.google.inject", "com.sysnote8.simpleauction.libs.guice")
+        relocate("com.google.common", "com.sysnote8.simpleauction.libs.guava")
+        relocate("org.aopalliance", "com.sysnote8.simpleauction.libs.aopalliance")
+        relocate("jakarta.inject", "com.sysnote8.simpleauction.libs.jakarta.inject")
 
         // Relocate JDBI and dependencies
-        relocate("org.jdbi", "com.github.sysnote8main.simpleauction.libs.jdbi")
-        relocate("com.zaxxer.hikari", "com.github.sysnote8main.simpleauction.libs.hikari")
-        relocate("org.flywaydb", "com.github.sysnote8main.simpleauction.libs.flyway")
+        relocate("org.jdbi", "com.sysnote8.simpleauction.libs.jdbi")
+        relocate("com.zaxxer.hikari", "com.sysnote8.simpleauction.libs.hikari")
+        relocate("org.flywaydb", "com.sysnote8.simpleauction.libs.flyway")
 
         // Exclude signing metadata from relocated jars
         exclude("META-INF/*.SF")

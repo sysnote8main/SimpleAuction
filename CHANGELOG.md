@@ -59,8 +59,12 @@
   - .github/workflows/build.yml (Push/PR時ビルド+テスト)
   - .gitignore
 - テスト
-  - AuctionTest (Builder, query methods)
-  - AuctionCategoryTest (display order/name)
-  - TimeUtilTest (formatDuration/formatRemaining)
-  - AuctionFeeCalculatorTest (手数料計算全分岐)
-  - AuctionLockManagerTest (排他制御, 並行アクセス)
+- AuctionTest (Builder, query methods)
+- AuctionCategoryTest (display order/name)
+- TimeUtilTest (formatDuration/formatRemaining)
+- AuctionFeeCalculatorTest (手数料計算全分岐)
+- AuctionLockManagerTest (排他制御, 並行アクセス)
+
+### Changed
+
+- パッケージ名を `com.github.sysnote8main` → `com.sysnote8` に変更

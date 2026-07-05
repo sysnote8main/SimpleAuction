@@ -1,6 +1,6 @@
 name: ${name}
 version: ${version}
-main: com.github.sysnote8main.simpleauction.SimpleAuctionPlugin
+main: com.sysnote8.simpleauction.SimpleAuctionPlugin
 api-version: "1.21"
 description: Yahoo! Auction-style auction plugin with Hypixel Skyblock AH GUI
 

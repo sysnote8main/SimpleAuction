@@ -1,0 +1,31 @@
+name: ${name}
+version: ${version}
+main: com.github.sysnote8main.simpleauction.SimpleAuctionPlugin
+api-version: "1.21"
+description: Yahoo! Auction-style auction plugin with Hypixel Skyblock AH GUI
+
+author: sysnote8main
+website: https://github.com/sysnote8main/simpleauction
+
+softdepend:
+  - Vault
+
+commands:
+  ah:
+    description: Open auction house
+    aliases: [auction]
+    usage: /ah [sell|view|mine|bids|cancel|reload]
+
+permissions:
+  simpleauction.use:
+    description: Allows basic auction commands
+    default: true
+  simpleauction.create:
+    description: Allows creating auctions
+    default: true
+  simpleauction.reload:
+    description: Allows reloading config
+    default: op
+  simpleauction.bypass.limit:
+    description: Bypass max listings per player
+    default: op

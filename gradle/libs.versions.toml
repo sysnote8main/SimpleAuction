@@ -1,0 +1,59 @@
+[versions]
+# DI
+guice = "7.0.0"
+
+# Database
+jdbi3 = "3.47.0"
+hikaricp = "6.2.1"
+flyway = "11.3.1"
+sqlite-jdbc = "3.48.0.0"
+mysql-connector = "9.2.0"
+
+# Economy
+vault = "1.7.1"
+
+# Logging
+slf4j = "2.0.16"
+
+# Annotations
+jetbrains-annotations = "26.0.1"
+
+# Test
+junit-jupiter = "5.11.4"
+mockito = "5.14.2"
+h2 = "2.3.232"
+
+[libraries]
+# DI
+guice = { group = "com.google.inject", name = "guice", version.ref = "guice" }
+guice-assistedinject = { group = "com.google.inject.extensions", name = "guice-assistedinject", version.ref = "guice" }
+
+# Database: JDBI 3
+jdbi3-core = { group = "org.jdbi", name = "jdbi3-core", version.ref = "jdbi3" }
+jdbi3-sqlobject = { group = "org.jdbi", name = "jdbi3-sqlobject", version.ref = "jdbi3" }
+
+# Database: Connection pool + Migration
+hikaricp = { group = "com.zaxxer", name = "HikariCP", version.ref = "hikaricp" }
+flyway-core = { group = "org.flywaydb", name = "flyway-core", version.ref = "flyway" }
+
+# Database: Drivers
+sqlite-jdbc = { group = "org.xerial", name = "sqlite-jdbc", version.ref = "sqlite-jdbc" }
+mysql-connector = { group = "com.mysql", name = "mysql-connector-j", version.ref = "mysql-connector" }
+
+# Economy: Vault
+vault = { group = "com.github.MilkBowl", name = "VaultAPI", version.ref = "vault" }
+
+# Logging
+slf4j = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
+
+# Annotations
+jetbrains-annotations = { group = "org.jetbrains", name = "annotations", version.ref = "jetbrains-annotations" }
+
+# ─── Test ───
+junit-jupiter-api = { group = "org.junit.jupiter", name = "junit-jupiter-api", version.ref = "junit-jupiter" }
+junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "junit-jupiter" }
+junit-jupiter-params = { group = "org.junit.jupiter", name = "junit-jupiter-params", version.ref = "junit-jupiter" }
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
+mockito-junit-jupiter = { group = "org.mockito", name = "mockito-junit-jupiter", version.ref = "mockito" }
+h2 = { group = "com.h2database", name = "h2", version.ref = "h2" }
+# flyway-h2 removed - not available in this version

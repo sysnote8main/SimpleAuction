@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Plugin runtime
+run/
+
+# Gradle wrapper jar (tracked by git, but just in case)
+# gradle/wrapper/gradle-wrapper.jar

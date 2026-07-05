@@ -1,0 +1,56 @@
+# SimpleAuction 設定ファイル
+
+# ─── データベース設定 ───
+database:
+  # sqlite または mysql
+  type: sqlite
+  mysql:
+    host: localhost
+    port: 3306
+    database: simpleauction
+    user: root
+    password: ""
+
+# ─── オークション基本設定 ───
+auction:
+  # 1プレイヤーあたりの最大出品数
+  max-listings-per-player: 10
+  # デフォルトのオークション期間
+  default-duration: 24h
+  # 選択可能な期間 (CreateAuctionGUIで表示)
+  durations:
+    - 1h
+    - 6h
+    - 12h
+    - 24h
+    - 3d
+    - 7d
+  # 最低入札単位
+  bid-step: 100
+  # 自動延長時間 (終了間際に入札があった場合)
+  extension-time: 5m
+  # 自動延長判定閾値 (残り時間がこれ以下で延長)
+  extension-threshold: 5m
+
+# ─── 手数料設定 ───
+fees:
+  # 出品手数料 (固定額)
+  listing-fee: 0
+  # 出品手数料 (開始価格に対する%)
+  listing-fee-percent: 0.0
+  # 落札手数料 (落札額に対する%)
+  commission: 0.05
+  # 最低手数料額 (0 = 下限なし)
+  minimum-commission: 0
+  # 最高手数料額 (0 = 上限なし)
+  maximum-commission: 0
+
+# ─── GUI設定 ───
+gui:
+  # インベントリの行数
+  rows: 6
+  # 1ページあたりのアイテム表示数
+  items-per-page: 36
+
+# ─── 言語設定 ───
+locale: ja_jp

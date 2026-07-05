@@ -1,6 +1,9 @@
 [versions]
+# Kotlin
+kotlin = "2.1.0"
+
 # DI
-guice = "7.0.0"
+dagger = "2.56.1"
 
 # Database
 jdbi3 = "3.47.0"
@@ -21,12 +24,16 @@ jetbrains-annotations = "26.0.1"
 # Test
 junit-jupiter = "5.11.4"
 mockito = "5.14.2"
+mockito-kotlin = "5.4.0"
 h2 = "2.3.232"
 
 [libraries]
-# DI
-guice = { group = "com.google.inject", name = "guice", version.ref = "guice" }
-guice-assistedinject = { group = "com.google.inject.extensions", name = "guice-assistedinject", version.ref = "guice" }
+# DI: Dagger 2
+dagger = { group = "com.google.dagger", name = "dagger", version.ref = "dagger" }
+dagger-compiler = { group = "com.google.dagger", name = "dagger-compiler", version.ref = "dagger" }
+
+# Kotlin stdlib
+kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
 
 # Database: JDBI 3
 jdbi3-core = { group = "org.jdbi", name = "jdbi3-core", version.ref = "jdbi3" }
@@ -55,5 +62,9 @@ junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engi
 junit-jupiter-params = { group = "org.junit.jupiter", name = "junit-jupiter-params", version.ref = "junit-jupiter" }
 mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
 mockito-junit-jupiter = { group = "org.mockito", name = "mockito-junit-jupiter", version.ref = "mockito" }
+mockito-kotlin = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockito-kotlin" }
 h2 = { group = "com.h2database", name = "h2", version.ref = "h2" }
-# flyway-h2 removed - not available in this version
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }

@@ -1,5 +1,7 @@
 plugins {
     `java-library`
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.kapt)
     id("com.gradleup.shadow") version "9.0.0-beta4"
 }
 
@@ -12,6 +14,10 @@ java {
     }
 }
 
+kotlin {
+    jvmToolchain(21)
+}
+
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
@@ -19,15 +25,18 @@ repositories {
 }
 
 dependencies {
+    // Kotlin stdlib
+    implementation(libs.kotlin.stdlib)
+
     // Paper API (provided by server at runtime)
     compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
 
     // Paper API for tests
     testImplementation("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
 
-    // DI: Google Guice + AssistedInject
-    implementation(libs.guice)
-    implementation(libs.guice.assistedinject)
+    // DI: Dagger 2
+    implementation(libs.dagger)
+    kapt(libs.dagger.compiler)
 
     // Database: JDBI 3.x
     implementation(libs.jdbi3.core)
@@ -56,17 +65,20 @@ dependencies {
     testRuntimeOnly(libs.junit.jupiter.engine)
     testImplementation(libs.mockito.core)
     testImplementation(libs.mockito.junit.jupiter)
+    testImplementation(libs.mockito.kotlin)
     testImplementation(libs.h2)
 }
 
 tasks {
-    compileJava {
-        options.encoding = Charsets.UTF_8.name()
-        options.release.set(21)
+    compileKotlin {
+        kotlinOptions {
+            jvmTarget = "21"
+            freeCompilerArgs = listOf("-Xjsr305=strict")
+        }
     }
 
-    javadoc {
-        options.encoding = Charsets.UTF_8.name()
+    kapt {
+        correctErrorTypes = true
     }
 
     processResources {
@@ -93,11 +105,9 @@ tasks {
         archiveClassifier.set("")
         archiveBaseName.set("SimpleAuction")
 
-        // Relocate Guice to avoid conflicts with other plugins
-        relocate("com.google.inject", "com.sysnote8.simpleauction.libs.guice")
-        relocate("com.google.common", "com.sysnote8.simpleauction.libs.guava")
-        relocate("org.aopalliance", "com.sysnote8.simpleauction.libs.aopalliance")
-        relocate("jakarta.inject", "com.sysnote8.simpleauction.libs.jakarta.inject")
+        // Relocate Dagger to avoid conflicts with other plugins
+        relocate("dagger", "com.sysnote8.simpleauction.libs.dagger")
+        relocate("javax.inject", "com.sysnote8.simpleauction.libs.javax.inject")
 
         // Relocate JDBI and dependencies
         relocate("org.jdbi", "com.sysnote8.simpleauction.libs.jdbi")
